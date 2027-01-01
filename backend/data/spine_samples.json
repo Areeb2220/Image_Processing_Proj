@@ -1,0 +1,58 @@
+[
+  {
+    "id": "spine_normal_t2",
+    "module": "spine",
+    "source": "SPIDER-Calibrated Phantom",
+    "title": "Normal Lumbar Spine (Sagittal T2)",
+    "ground_truth_label": "Normal / Mild",
+    "modality": "Sagittal T2-Weighted MRI",
+    "pixel_spacing_mm": 0.625,
+    "image_url": "/static/samples/spine/spine_normal_t2.png",
+    "mask_url": null,
+    "has_ground_truth_mask": false,
+    "original_filename": "spine_normal_t2.png",
+    "description": "Preserved disc heights, bright T2 nucleus hydration across L1\u2013S1, and patent CSF spinal canal."
+  },
+  {
+    "id": "spine_l4l5_herniation_t2",
+    "module": "spine",
+    "source": "SPIDER-Calibrated Phantom",
+    "title": "L4-L5 Disc Herniation & Desiccation (T2)",
+    "ground_truth_label": "Herniation / Stenosis",
+    "modality": "Sagittal T2-Weighted MRI",
+    "pixel_spacing_mm": 0.625,
+    "image_url": "/static/samples/spine/spine_l4l5_herniation_t2.png",
+    "mask_url": null,
+    "has_ground_truth_mask": false,
+    "original_filename": "spine_l4l5_herniation_t2.png",
+    "description": "Focal posterior L4-L5 extrusion indenting anterior thecal sac with decreased T2 disc hydration (Pfirrmann IV\u2013V)."
+  },
+  {
+    "id": "spine_multilevel_degen_t2",
+    "module": "spine",
+    "source": "SPIDER-Calibrated Phantom",
+    "title": "Multilevel Disc Degeneration L3\u2013S1 (T2)",
+    "ground_truth_label": "Degenerative Bulging",
+    "modality": "Sagittal T2-Weighted MRI",
+    "pixel_spacing_mm": 0.625,
+    "image_url": "/static/samples/spine/spine_multilevel_degen_t2.png",
+    "mask_url": null,
+    "has_ground_truth_mask": false,
+    "original_filename": "spine_multilevel_degen_t2.png",
+    "description": "Moderate-to-severe desiccation, height loss, and Modic endplate signal changes at L3-L4, L4-L5, and L5-S1."
+  },
+  {
+    "id": "spine_l3l5_stenosis_t2",
+    "module": "spine",
+    "source": "SPIDER-Calibrated Phantom",
+    "title": "L3-L5 Central Canal Stenosis (T2)",
+    "ground_truth_label": "Severe Stenosis",
+    "modality": "Sagittal T2-Weighted MRI",
+    "pixel_spacing_mm": 0.625,
+    "image_url": "/static/samples/spine/spine_l3l5_stenosis_t2.png",
+    "mask_url": null,
+    "has_ground_truth_mask": false,
+    "original_filename": "spine_l3l5_stenosis_t2.png",
+    "description": "Prominent posterior disc protrusions at L3-L4 and L4-L5 causing marked CSF canal effacement (Lee Grade 2\u20133)."
+  }
+]

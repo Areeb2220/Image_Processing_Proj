@@ -1,0 +1,29 @@
+# Dependencies & Build Outputs
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+
+# Python
+**/__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Local runtime state & uploads
+backend/rscan_ai.db
+backend/rscan_ai.db-*
+backend/static/uploads/*
+!backend/static/uploads/.gitkeep
+
+# Raw/intermediate training data at repo root only
+/data/
+
+# Environment & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+**/.DS_Store
+*.log

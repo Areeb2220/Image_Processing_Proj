@@ -1,0 +1,293 @@
+{
+  "classifier": {
+    "architecture": "RenalClassifierNet (4-block Residual CNN, grayscale CT)",
+    "version": "rscan-kidney-cls-v1.0",
+    "classes": [
+      "Normal",
+      "Stone",
+      "Tumor"
+    ],
+    "dataset": "RenSeg-KidneyCT (clean de-overlaid grayscale, zero RGB leakage)",
+    "split": {
+      "train": 1989,
+      "val": 280,
+      "test": 281
+    },
+    "accuracy": 0.9929,
+    "precision_macro": 0.9929,
+    "recall_macro": 0.9929,
+    "f1_macro": 0.9929,
+    "confusion_matrix": [
+      [
+        93,
+        0,
+        0
+      ],
+      [
+        0,
+        94,
+        0
+      ],
+      [
+        1,
+        1,
+        92
+      ]
+    ],
+    "training_time_sec": 134.8,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.8268,
+        "val_loss": 1.0082,
+        "train_acc": 0.6275,
+        "val_acc": 0.6107
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6483,
+        "val_loss": 0.5449,
+        "train_acc": 0.7466,
+        "val_acc": 0.7893
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.4999,
+        "val_loss": 0.3634,
+        "train_acc": 0.822,
+        "val_acc": 0.8857
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.405,
+        "val_loss": 0.2652,
+        "train_acc": 0.8693,
+        "val_acc": 0.9536
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.3733,
+        "val_loss": 0.2535,
+        "train_acc": 0.8864,
+        "val_acc": 0.9393
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.2948,
+        "val_loss": 0.1978,
+        "train_acc": 0.9291,
+        "val_acc": 0.9786
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.2505,
+        "val_loss": 0.1709,
+        "train_acc": 0.9482,
+        "val_acc": 0.9857
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.2397,
+        "val_loss": 0.1618,
+        "train_acc": 0.9583,
+        "val_acc": 0.9893
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.2318,
+        "val_loss": 0.1589,
+        "train_acc": 0.9593,
+        "val_acc": 0.9893
+      }
+    ]
+  },
+  "segmentation": {
+    "architecture": "Dual-Pathway: Full-512px Stone RF (KSSD2025) + CoordConv AttentionUNet2D (RenSeg Tumor)",
+    "version": "rscan-kidney-seg-v1.1",
+    "dataset": "KSSD2025 (stones, 5-fold CV) + RenSeg-KidneyCT (carcinoma)",
+    "dice": 0.8591,
+    "iou": 0.8069,
+    "diameter_mae_mm": 0.78,
+    "kssd2025_subset": {
+      "count": 36,
+      "dice": 0.8591,
+      "dice_median": 0.9465,
+      "iou": 0.8069,
+      "diameter_mae_mm": 0.78
+    },
+    "renseg_subset": {
+      "count": 90,
+      "dice": 0.6819,
+      "iou": 0.5601,
+      "diameter_mae_mm": 14.19
+    },
+    "stone_segmentation": {
+      "architecture": "Full-512px Radiomic Stone Candidate RandomForest (11 spatial + contrast features)",
+      "version": "rscan-kidney-stone-rf-v1.0",
+      "dataset": "KSSD2025 mini_test (5-fold CV, full 512x512)",
+      "count": 36,
+      "dice": 0.8591,
+      "dice_median": 0.9465,
+      "iou": 0.8069,
+      "diameter_mae_mm": 0.78,
+      "training_time_sec": 1.4
+    },
+    "tumor_segmentation": {
+      "architecture": "AttentionUNet2D (CoordConv 3-ch, base=12, Tversky+FocalBCE)",
+      "version": "rscan-kidney-tumor-unet-v1.1",
+      "dataset": "RenSeg-KidneyCT Renal Carcinoma masks (clean grayscale)",
+      "split": {
+        "train": 380,
+        "test": 90
+      },
+      "dice": 0.6819,
+      "iou": 0.5601,
+      "diameter_mae_mm": 14.19,
+      "training_time_sec": 91.3,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.612,
+          "val_loss": 0.6586,
+          "val_dice": 0.1092,
+          "val_iou": 0.0587
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5624,
+          "val_loss": 0.577,
+          "val_dice": 0.3384,
+          "val_iou": 0.2275
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5249,
+          "val_loss": 0.5163,
+          "val_dice": 0.4225,
+          "val_iou": 0.2862
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.4835,
+          "val_loss": 0.4873,
+          "val_dice": 0.4014,
+          "val_iou": 0.268
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4359,
+          "val_loss": 0.4511,
+          "val_dice": 0.428,
+          "val_iou": 0.2915
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4016,
+          "val_loss": 0.3998,
+          "val_dice": 0.5851,
+          "val_iou": 0.4602
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3621,
+          "val_loss": 0.3634,
+          "val_dice": 0.5697,
+          "val_iou": 0.431
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3262,
+          "val_loss": 0.333,
+          "val_dice": 0.6608,
+          "val_iou": 0.5346
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.3129,
+          "val_loss": 0.3163,
+          "val_dice": 0.6702,
+          "val_iou": 0.5505
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.3037,
+          "val_loss": 0.3069,
+          "val_dice": 0.6819,
+          "val_iou": 0.5601
+        }
+      ]
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.612,
+        "val_loss": 0.6586,
+        "val_dice": 0.1092,
+        "val_iou": 0.0587
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5624,
+        "val_loss": 0.577,
+        "val_dice": 0.3384,
+        "val_iou": 0.2275
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.5249,
+        "val_loss": 0.5163,
+        "val_dice": 0.4225,
+        "val_iou": 0.2862
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.4835,
+        "val_loss": 0.4873,
+        "val_dice": 0.4014,
+        "val_iou": 0.268
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.4359,
+        "val_loss": 0.4511,
+        "val_dice": 0.428,
+        "val_iou": 0.2915
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.4016,
+        "val_loss": 0.3998,
+        "val_dice": 0.5851,
+        "val_iou": 0.4602
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.3621,
+        "val_loss": 0.3634,
+        "val_dice": 0.5697,
+        "val_iou": 0.431
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.3262,
+        "val_loss": 0.333,
+        "val_dice": 0.6608,
+        "val_iou": 0.5346
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.3129,
+        "val_loss": 0.3163,
+        "val_dice": 0.6702,
+        "val_iou": 0.5505
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.3037,
+        "val_loss": 0.3069,
+        "val_dice": 0.6819,
+        "val_iou": 0.5601
+      }
+    ]
+  }
+}

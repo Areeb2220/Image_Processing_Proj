@@ -1,0 +1,73 @@
+{
+  "papers": [
+    {
+      "id": "kssd2025",
+      "file": "KSSD2025_A_New_Annotated_Dataset_for_Automatic_Kidney_Stone_Segmentation_and_Evaluation_With_Modified_U-Net_Based_Deep_Learning_Models.pdf",
+      "title": "KSSD2025: A New Annotated Dataset for Automatic Kidney Stone Segmentation and Evaluation With Modified U-Net Based Deep Learning Models",
+      "authors": "Bouzon M.F., de Santana P.H.S., Missima G.N., et al.",
+      "venue": "IEEE Access, Vol. 13, 2025",
+      "doi": "10.1109/ACCESS.2025.3610027",
+      "module": "Kidney CT",
+      "dataset_size": "838 manually annotated axial CT images (+ 17 external USP test cases)",
+      "key_metrics": {
+        "Modified U-Net Dice (5-fold)": "97.06% \u00b1 0.39%",
+        "Modified U-Net IoU / Jaccard": "94.65% \u00b1 0.62%",
+        "Modified U-Net Precision / Recall": "97.83% / 96.61%",
+        "U-Net3+ External Avg Dice": "86.78% (Ureter: 91.99%)",
+        "False Positive Rate (healthy CT)": "0.0% (100% specificity on negative test)"
+      },
+      "takeaway": "Compact U-Net achieves best in-domain Dice (1.39M params), while U-Net3+ multi-scale skip connections generalize best externally on subtle ureteral stones."
+    },
+    {
+      "id": "lccs2025",
+      "file": "s00330-024-11080-0.pdf",
+      "title": "AI-based lumbar central canal stenosis classification on sagittal MR images is comparable to experienced radiologists using axial images",
+      "authors": "van der Graaf J.W., Brundel L., van Hooff M.L., et al.",
+      "venue": "European Radiology, 2025 (35:2298\u20132306)",
+      "doi": "10.1007/s00330-024-11080-0",
+      "module": "Spine MRI",
+      "dataset_size": "186 patients, 683 IVD levels (Lee grading 0\u20133)",
+      "key_metrics": {
+        "Multiclass Cohen's Weighted Kappa": "0.86 (95% CI: 0.82\u20130.90) vs R3 0.85, R4 0.73",
+        "Binary Stenosis AUC (0\u20131 vs 2\u20133)": "0.98 (95% CI: 0.97\u20130.99)",
+        "Sensitivity / Specificity": "93% / 91% (Youden J = 0.84)",
+        "Accuracy / PPV / NPV": "93% / 84% / 96%"
+      },
+      "takeaway": "Morphometric ratios (dural sac CSA, AP diameter, FSL + relative mid-vertebral ratios) fed into Random Forest achieve radiologist-level stenosis grading from sagittal T2 MRI alone."
+    },
+    {
+      "id": "trusted2025",
+      "file": "s41597-025-04467-1.pdf",
+      "title": "TRUSTED: The Paired 3D Transabdominal Ultrasound and CT Human Data for Kidney Segmentation and Registration Research",
+      "authors": "Ndzimbong W., Fourniol C., Themyr L., et al.",
+      "venue": "Scientific Data (Nature), 2025 (12:615)",
+      "doi": "10.1038/s41597-025-04467-1",
+      "module": "Kidney CT + Ultrasound",
+      "dataset_size": "48 patients (96 kidneys), paired 3DUS & CT with STAPLE GT",
+      "key_metrics": {
+        "CT Kidney Segmentation Dice": "79.63% \u2013 90.09% (inter-rater > 93%)",
+        "3D US Kidney Segmentation Dice": "70.51% \u2013 80.70%",
+        "Best Practical Registration (BCPD Affine)": "TRE 4.47 mm, Dice 84.10%",
+        "HD95 (BCPD Affine)": "7.32 mm"
+      },
+      "takeaway": "Establishes Phase-2 roadmap for adding Ultrasound-to-CT kidney fusion and anatomical landmark registration."
+    },
+    {
+      "id": "cast2024",
+      "file": "s41598-024-64580-w.pdf",
+      "title": "Automated detection, labelling and radiological grading of clinical spinal MRIs",
+      "authors": "Windsor R., Jamaludin A., Kadir T., Zisserman A.",
+      "venue": "Scientific Reports (Nature), 2024 (14:14993)",
+      "doi": "10.1038/s41598-024-64580-w",
+      "module": "Spine MRI",
+      "dataset_size": "Genodisc 2,287 lumbar MRI studies (421 test lumbar, 2,947 vertebrae)",
+      "key_metrics": {
+        "Genodisc Vertebra Precision / Recall": "99.7% / 99.7% (IDR 98.4%, LE 1.6 mm)",
+        "CAST (T1w+T2w) Avg Balanced Acc": "87.4% vs SpineNet 85.8%",
+        "Pfirrmann (5-class T1w+T2w)": "73.0% (T2w-only: 71.7%, T1w-only: 64.5%)",
+        "CCS (2-class) / Spondylolisthesis": "94.9% / 95.5%"
+      },
+      "takeaway": "T2w sequence dominates Pfirrmann disc hydration grading; combining T1w+T2w via attention-pooled transformer yields strongest multi-task endplate & narrowing accuracy."
+    }
+  ]
+}

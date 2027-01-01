@@ -1,0 +1,303 @@
+{
+  "model_name": "TensorFlowFlexUNet (KSSD2025 Reference)",
+  "image_size": "512x512",
+  "architecture": "FlexUNet (8 layers, base_filters=16, 11x11 kernels, Adam lr=7e-5)",
+  "evaluation": {
+    "categorical_crossentropy": 0.0005,
+    "dice_coef_multiclass": 0.9997
+  },
+  "mini_test_count": 36,
+  "training_curves": [
+    {
+      "epoch": 0,
+      "loss": 0.006,
+      "val_loss": 0.004,
+      "dice": 0.9968,
+      "val_dice": 0.9968
+    },
+    {
+      "epoch": 1,
+      "loss": 0.0009,
+      "val_loss": 0.0013,
+      "dice": 0.9995,
+      "val_dice": 0.999
+    },
+    {
+      "epoch": 2,
+      "loss": 0.0009,
+      "val_loss": 0.001,
+      "dice": 0.9995,
+      "val_dice": 0.9993
+    },
+    {
+      "epoch": 3,
+      "loss": 0.0008,
+      "val_loss": 0.0009,
+      "dice": 0.9995,
+      "val_dice": 0.9995
+    },
+    {
+      "epoch": 4,
+      "loss": 0.0008,
+      "val_loss": 0.0008,
+      "dice": 0.9995,
+      "val_dice": 0.9995
+    },
+    {
+      "epoch": 5,
+      "loss": 0.0008,
+      "val_loss": 0.0008,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 6,
+      "loss": 0.0008,
+      "val_loss": 0.0008,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 7,
+      "loss": 0.0008,
+      "val_loss": 0.0008,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 8,
+      "loss": 0.0007,
+      "val_loss": 0.0008,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 9,
+      "loss": 0.0007,
+      "val_loss": 0.0008,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 10,
+      "loss": 0.0007,
+      "val_loss": 0.0008,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 11,
+      "loss": 0.0007,
+      "val_loss": 0.0008,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 12,
+      "loss": 0.0007,
+      "val_loss": 0.0007,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 13,
+      "loss": 0.0008,
+      "val_loss": 0.0007,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 14,
+      "loss": 0.0007,
+      "val_loss": 0.0007,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 15,
+      "loss": 0.0007,
+      "val_loss": 0.0007,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 16,
+      "loss": 0.0007,
+      "val_loss": 0.0007,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 17,
+      "loss": 0.0006,
+      "val_loss": 0.0007,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 18,
+      "loss": 0.0006,
+      "val_loss": 0.0007,
+      "dice": 0.9996,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 19,
+      "loss": 0.0006,
+      "val_loss": 0.0007,
+      "dice": 0.9997,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 20,
+      "loss": 0.0006,
+      "val_loss": 0.0006,
+      "dice": 0.9997,
+      "val_dice": 0.9997
+    },
+    {
+      "epoch": 21,
+      "loss": 0.0005,
+      "val_loss": 0.0006,
+      "dice": 0.9997,
+      "val_dice": 0.9997
+    },
+    {
+      "epoch": 22,
+      "loss": 0.0005,
+      "val_loss": 0.0006,
+      "dice": 0.9997,
+      "val_dice": 0.9997
+    },
+    {
+      "epoch": 23,
+      "loss": 0.0005,
+      "val_loss": 0.0006,
+      "dice": 0.9997,
+      "val_dice": 0.9996
+    },
+    {
+      "epoch": 24,
+      "loss": 0.0004,
+      "val_loss": 0.0005,
+      "dice": 0.9997,
+      "val_dice": 0.9997
+    },
+    {
+      "epoch": 25,
+      "loss": 0.0004,
+      "val_loss": 0.0006,
+      "dice": 0.9997,
+      "val_dice": 0.9997
+    },
+    {
+      "epoch": 26,
+      "loss": 0.0004,
+      "val_loss": 0.0005,
+      "dice": 0.9997,
+      "val_dice": 0.9997
+    },
+    {
+      "epoch": 27,
+      "loss": 0.0004,
+      "val_loss": 0.0005,
+      "dice": 0.9998,
+      "val_dice": 0.9997
+    },
+    {
+      "epoch": 28,
+      "loss": 0.0004,
+      "val_loss": 0.0006,
+      "dice": 0.9998,
+      "val_dice": 0.9997
+    },
+    {
+      "epoch": 29,
+      "loss": 0.0004,
+      "val_loss": 0.0005,
+      "dice": 0.9998,
+      "val_dice": 0.9997
+    }
+  ],
+  "paper_5fold_table3": [
+    {
+      "model": "Modified U-Net",
+      "precision": 97.83,
+      "precision_sd": 0.33,
+      "recall": 96.61,
+      "recall_sd": 0.77,
+      "iou": 94.65,
+      "iou_sd": 0.62,
+      "dice": 97.06,
+      "dice_sd": 0.39,
+      "params_m": 1.39
+    },
+    {
+      "model": "Modified U-Net++",
+      "precision": 97.16,
+      "precision_sd": 0.68,
+      "recall": 96.44,
+      "recall_sd": 0.67,
+      "iou": 93.97,
+      "iou_sd": 0.83,
+      "dice": 96.63,
+      "dice_sd": 0.63,
+      "params_m": null
+    },
+    {
+      "model": "Modified U-Net3+",
+      "precision": 96.88,
+      "precision_sd": 0.34,
+      "recall": 96.9,
+      "recall_sd": 1.02,
+      "iou": 94.02,
+      "iou_sd": 0.86,
+      "dice": 96.68,
+      "dice_sd": 0.61,
+      "params_m": null
+    },
+    {
+      "model": "TransU-Net",
+      "precision": 96.26,
+      "precision_sd": 0.52,
+      "recall": 95.39,
+      "recall_sd": 1.24,
+      "iou": 92.21,
+      "iou_sd": 1.27,
+      "dice": 95.53,
+      "dice_sd": 0.89,
+      "params_m": 4.51
+    }
+  ],
+  "paper_external_table5": [
+    {
+      "model": "U-Net",
+      "right_kidney_dice": 84.05,
+      "left_kidney_dice": 81.78,
+      "ureter_dice": 60.49,
+      "average_dice": 75.44
+    },
+    {
+      "model": "U-Net++",
+      "right_kidney_dice": 84.05,
+      "left_kidney_dice": 83.45,
+      "ureter_dice": 73.94,
+      "average_dice": 80.48
+    },
+    {
+      "model": "U-Net3+",
+      "right_kidney_dice": 84.9,
+      "left_kidney_dice": 83.45,
+      "ureter_dice": 91.99,
+      "average_dice": 86.78
+    },
+    {
+      "model": "TransU-Net",
+      "right_kidney_dice": 84.05,
+      "left_kidney_dice": 84.67,
+      "ureter_dice": 72.57,
+      "average_dice": 80.45
+    }
+  ],
+  "config_excerpt": "; train_eval_infer.config\n; 2026/02/10 (C) antillia.com\n;Kidney-Stone-CT segmentation\n\n[model]\nmodel         = \"TensorFlowFlexUNet\"\ngenerator     =  False\nimage_width    = 512\nimage_height   = 512\nimage_channels = 3\ninput_normalize =True\nnormalization  = False\nnum_classes    = 2\nbase_filters   = 16\nbase_kernels   = (11,11)\nnum_layers     = 8\ndropout_rate   = 0.05\ndilation       = (1,1)\n\n; Model compilation parameters\noptimizer       = \"Adam\"\n\nlearning_rate  = 0.00007\nclipvalue      = 0.5\n\n; Specify \"categorical_crossentropy\" function to loss\n; for categoraized(one-hot-encoded) mask \n\nloss           = \"categorical_crossentropy\"\nmetrics        = [\"dice_coef_multiclass\"]\n\nshow_summary   = False\n\n[dataset]\nclass_name    = \"ImageCategorizedMaskDataset\"\n\n[train]\n;epochs       = 50\nepochs        = 100\nbatch_size    = 2\n\n;steps_per_epoch  = 200\n;validation_steps = 80\n\n; EarlyStopping parameter\np"
+}

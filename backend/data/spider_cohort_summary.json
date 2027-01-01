@@ -1,0 +1,74 @@
+{
+  "source_files": [
+    "overview.csv",
+    "radiological_gradings.csv"
+  ],
+  "num_patients": 218,
+  "num_series": 447,
+  "num_discs": 1520,
+  "subsets_series": {
+    "training": 360,
+    "validation": 87
+  },
+  "subsets_patients": {
+    "training": 179,
+    "validation": 39
+  },
+  "sequence_breakdown": {
+    "T2": 251,
+    "T1": 196
+  },
+  "field_strength_tesla": {
+    "1.5": 253,
+    "3.0": 194
+  },
+  "manufacturers": {
+    "SIEMENS": 236,
+    "Philips Healthcare": 180,
+    "Philips Medical Systems": 31
+  },
+  "median_pixel_spacing_mm": 0.625,
+  "pfirrmann_distribution": {
+    "Grade 1": 286,
+    "Grade 2": 341,
+    "Grade 3": 418,
+    "Grade 4": 291,
+    "Grade 5": 184
+  },
+  "pathology_prevalence": {
+    "Disc Bulging": {
+      "count": 746,
+      "pct": 49.1
+    },
+    "Disc Narrowing": {
+      "count": 544,
+      "pct": 35.8
+    },
+    "Disc Herniation": {
+      "count": 72,
+      "pct": 4.7
+    },
+    "Modic Changes": {
+      "count": 514,
+      "pct": 33.8
+    },
+    "Upper Endplate Defect": {
+      "count": 614,
+      "pct": 40.4
+    },
+    "Lower Endplate Defect": {
+      "count": 623,
+      "pct": 41.0
+    },
+    "Spondylolisthesis": {
+      "count": 42,
+      "pct": 2.8
+    }
+  },
+  "modic_distribution": {
+    "Type 0": 1006,
+    "Type 1": 4,
+    "Type 2": 503,
+    "Type 3": 7
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "datasets": [
+    {
+      "id": "renseg-kidneyct",
+      "name": "RenSeg-KidneyCT (Version 2)",
+      "module": "Kidney CT",
+      "status": "Ingested & Trained Locally",
+      "license": "CC BY 4.0",
+      "source_file": "RenSeg-KidneyCT.zip",
+      "modality": "Axial CT (JPG 512\u00d7512)",
+      "volume": "8,737 total (5,077 Normal, 1,377 Calculi Annotated, 2,283 Carcinoma Annotated)",
+      "role": "Primary local classifier + segmentation training set (red overlays removed cleanly)."
+    },
+    {
+      "id": "kssd2025",
+      "name": "KSSD2025 \u2014 Kidney Stone Segmentation",
+      "module": "Kidney CT",
+      "status": "Ingested & Trained Locally",
+      "license": "CC BY 4.0",
+      "source_file": "TensorFlow-FlexUNet-Image-Segmentation-KSSD2025-Kidney-Stone-CT-main.zip",
+      "modality": "Non-Contrast Axial CT (PNG 512\u00d7512)",
+      "volume": "838 paper total \u00b7 36 mini_test pairs + 30-epoch FlexUNet benchmark curves extracted",
+      "role": "Stone segmentation fine-tuning + live ground-truth Dice/IoU/MAE viewer benchmark."
+    },
+    {
+      "id": "spider",
+      "name": "SPIDER \u2014 Lumbar Spine MRI",
+      "module": "Spine MRI",
+      "status": "Metadata & Gradings Trained Locally",
+      "license": "CC BY 4.0",
+      "source_file": "overview.csv + radiological_gradings.csv",
+      "modality": "Sagittal T1/T2 MRI (447 series)",
+      "volume": "218 patients \u00b7 447 MRI series \u00b7 1,520 graded intervertebral discs",
+      "role": "Patient-wise calibrated multi-output grading ensemble & cohort analytics (zero patient leakage)."
+    },
+    {
+      "id": "kaggle-ct-kidney",
+      "name": "CT Kidney Dataset (Normal, Cyst, Tumor, Stone)",
+      "module": "Kidney CT",
+      "status": "Ready in Colab Notebook",
+      "license": "Kaggle Public",
+      "source_file": "kagglehub: nazmul0087/ct-kidney-dataset-normal-cyst-tumor-and-stone",
+      "modality": "Axial CT slices",
+      "volume": "12,446 slices across 4 classes (Normal, Cyst, Tumor, Stone)",
+      "role": "GPU EfficientNet-B0 4-class training in notebooks/RSCAN_AI_Complete_Training_Colab.ipynb."
+    },
+    {
+      "id": "rsna-lumbar-2024",
+      "name": "RSNA 2024 Lumbar Spine Degenerative Classification",
+      "module": "Spine MRI",
+      "status": "Ready in Colab Notebook",
+      "license": "RSNA Non-Commercial Research",
+      "source_file": "kagglehub: rsna-2024-lumbar-spine-degenerative-classification",
+      "modality": "Sagittal/Axial T1/T2 MRI DICOM",
+      "volume": "2,697 patients \u00b7 8,593 MRI series (Canal, Subarticular, Neural Foraminal stenosis)",
+      "role": "GPU ConvNeXt/ResNet34 severity grading in notebooks/RSCAN_AI_Complete_Training_Colab.ipynb."
+    },
+    {
+      "id": "trusted-2025",
+      "name": "TRUSTED \u2014 Paired 3D US + CT Kidney",
+      "module": "Kidney CT + US",
+      "status": "Phase 2 Roadmap (PDF Synthesized)",
+      "license": "Open Research",
+      "source_file": "s41597-025-04467-1.pdf",
+      "modality": "Paired 3D Ultrasound + CT",
+      "volume": "48 patients \u00b7 96 kidneys",
+      "role": "Cross-modal US-to-CT kidney segmentation & BCPD registration benchmark."
+    },
+    {
+      "id": "10999754",
+      "source_file": "10999754.json",
+      "name": "The PANORAMA Challenge: Public Training and Development Dataset (4)",
+      "module": "Auxiliary Reference",
+      "status": "Metadata Cataloged",
+      "publication_date": "2024-04-22",
+      "size_gb": 43.09,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "batch_4.zip"
+      ],
+      "note": "Auxiliary abdominal CT benchmark (PANORAMA pancreatic CT, 2,238 CECT scans) \u2014 cataloged as multi-organ reference."
+    },
+    {
+      "id": "11199559",
+      "source_file": "11199559.json",
+      "name": "Training Dataset for HNTSMRG 2024 Challenge",
+      "module": "Auxiliary Reference",
+      "status": "Metadata Cataloged",
+      "publication_date": "2024-05-15",
+      "size_gb": 13.98,
+      "files": [
+        "HNTSMRG24_train.zip",
+        "LICENSE.txt",
+        "README.md"
+      ],
+      "note": "Auxiliary MR-guided tumor segmentation benchmark (HNTSMRG 2024) \u2014 cataloged as MR segmentation methodology reference."
+    }
+  ]
+}

@@ -1,0 +1,931 @@
+{
+  "generated_at": "2027-01-01T06:15:55.000903+00:00",
+  "system_name": "R-SCAN AI",
+  "kidney_pipeline": {
+    "classifier": {
+      "architecture": "RenalClassifierNet (4-block Residual CNN, grayscale CT)",
+      "version": "rscan-kidney-cls-v1.0",
+      "classes": [
+        "Normal",
+        "Stone",
+        "Tumor"
+      ],
+      "dataset": "RenSeg-KidneyCT (clean de-overlaid grayscale, zero RGB leakage)",
+      "split": {
+        "train": 1989,
+        "val": 280,
+        "test": 281
+      },
+      "accuracy": 0.9929,
+      "precision_macro": 0.9929,
+      "recall_macro": 0.9929,
+      "f1_macro": 0.9929,
+      "confusion_matrix": [
+        [
+          93,
+          0,
+          0
+        ],
+        [
+          0,
+          94,
+          0
+        ],
+        [
+          1,
+          1,
+          92
+        ]
+      ],
+      "training_time_sec": 134.8,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8268,
+          "val_loss": 1.0082,
+          "train_acc": 0.6275,
+          "val_acc": 0.6107
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6483,
+          "val_loss": 0.5449,
+          "train_acc": 0.7466,
+          "val_acc": 0.7893
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4999,
+          "val_loss": 0.3634,
+          "train_acc": 0.822,
+          "val_acc": 0.8857
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.405,
+          "val_loss": 0.2652,
+          "train_acc": 0.8693,
+          "val_acc": 0.9536
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.3733,
+          "val_loss": 0.2535,
+          "train_acc": 0.8864,
+          "val_acc": 0.9393
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.2948,
+          "val_loss": 0.1978,
+          "train_acc": 0.9291,
+          "val_acc": 0.9786
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.2505,
+          "val_loss": 0.1709,
+          "train_acc": 0.9482,
+          "val_acc": 0.9857
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.2397,
+          "val_loss": 0.1618,
+          "train_acc": 0.9583,
+          "val_acc": 0.9893
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.2318,
+          "val_loss": 0.1589,
+          "train_acc": 0.9593,
+          "val_acc": 0.9893
+        }
+      ]
+    },
+    "segmentation": {
+      "architecture": "Dual-Pathway: Full-512px Stone RF (KSSD2025) + CoordConv AttentionUNet2D (RenSeg Tumor)",
+      "version": "rscan-kidney-seg-v1.1",
+      "dataset": "KSSD2025 (stones, 5-fold CV) + RenSeg-KidneyCT (carcinoma)",
+      "dice": 0.8591,
+      "iou": 0.8069,
+      "diameter_mae_mm": 0.78,
+      "kssd2025_subset": {
+        "count": 36,
+        "dice": 0.8591,
+        "dice_median": 0.9465,
+        "iou": 0.8069,
+        "diameter_mae_mm": 0.78
+      },
+      "renseg_subset": {
+        "count": 90,
+        "dice": 0.6819,
+        "iou": 0.5601,
+        "diameter_mae_mm": 14.19
+      },
+      "stone_segmentation": {
+        "architecture": "Full-512px Radiomic Stone Candidate RandomForest (11 spatial + contrast features)",
+        "version": "rscan-kidney-stone-rf-v1.0",
+        "dataset": "KSSD2025 mini_test (5-fold CV, full 512x512)",
+        "count": 36,
+        "dice": 0.8591,
+        "dice_median": 0.9465,
+        "iou": 0.8069,
+        "diameter_mae_mm": 0.78,
+        "training_time_sec": 1.4
+      },
+      "tumor_segmentation": {
+        "architecture": "AttentionUNet2D (CoordConv 3-ch, base=12, Tversky+FocalBCE)",
+        "version": "rscan-kidney-tumor-unet-v1.1",
+        "dataset": "RenSeg-KidneyCT Renal Carcinoma masks (clean grayscale)",
+        "split": {
+          "train": 380,
+          "test": 90
+        },
+        "dice": 0.6819,
+        "iou": 0.5601,
+        "diameter_mae_mm": 14.19,
+        "training_time_sec": 91.3,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.612,
+            "val_loss": 0.6586,
+            "val_dice": 0.1092,
+            "val_iou": 0.0587
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5624,
+            "val_loss": 0.577,
+            "val_dice": 0.3384,
+            "val_iou": 0.2275
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.5249,
+            "val_loss": 0.5163,
+            "val_dice": 0.4225,
+            "val_iou": 0.2862
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.4835,
+            "val_loss": 0.4873,
+            "val_dice": 0.4014,
+            "val_iou": 0.268
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.4359,
+            "val_loss": 0.4511,
+            "val_dice": 0.428,
+            "val_iou": 0.2915
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.4016,
+            "val_loss": 0.3998,
+            "val_dice": 0.5851,
+            "val_iou": 0.4602
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.3621,
+            "val_loss": 0.3634,
+            "val_dice": 0.5697,
+            "val_iou": 0.431
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.3262,
+            "val_loss": 0.333,
+            "val_dice": 0.6608,
+            "val_iou": 0.5346
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.3129,
+            "val_loss": 0.3163,
+            "val_dice": 0.6702,
+            "val_iou": 0.5505
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.3037,
+            "val_loss": 0.3069,
+            "val_dice": 0.6819,
+            "val_iou": 0.5601
+          }
+        ]
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.612,
+          "val_loss": 0.6586,
+          "val_dice": 0.1092,
+          "val_iou": 0.0587
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5624,
+          "val_loss": 0.577,
+          "val_dice": 0.3384,
+          "val_iou": 0.2275
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5249,
+          "val_loss": 0.5163,
+          "val_dice": 0.4225,
+          "val_iou": 0.2862
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.4835,
+          "val_loss": 0.4873,
+          "val_dice": 0.4014,
+          "val_iou": 0.268
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4359,
+          "val_loss": 0.4511,
+          "val_dice": 0.428,
+          "val_iou": 0.2915
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4016,
+          "val_loss": 0.3998,
+          "val_dice": 0.5851,
+          "val_iou": 0.4602
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3621,
+          "val_loss": 0.3634,
+          "val_dice": 0.5697,
+          "val_iou": 0.431
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3262,
+          "val_loss": 0.333,
+          "val_dice": 0.6608,
+          "val_iou": 0.5346
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.3129,
+          "val_loss": 0.3163,
+          "val_dice": 0.6702,
+          "val_iou": 0.5505
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.3037,
+          "val_loss": 0.3069,
+          "val_dice": 0.6819,
+          "val_iou": 0.5601
+        }
+      ]
+    }
+  },
+  "spine_pipeline": {
+    "architecture": "SPIDER-Calibrated Multi-Output Random Forest Ensemble (van der Graaf morphometrics)",
+    "version": "rscan-spine-grader-v1.0",
+    "dataset": "SPIDER (overview.csv + radiological_gradings.csv)",
+    "patient_wise_split": {
+      "train_patients": 179,
+      "val_patients": 39,
+      "train_discs": 1240,
+      "val_discs": 280,
+      "patient_overlap": 0
+    },
+    "tasks": {
+      "pfirrmann": {
+        "task_type": "multiclass",
+        "accuracy": 0.7964,
+        "precision": 0.7917,
+        "recall": 0.7997,
+        "f1": 0.793,
+        "cohen_weighted_kappa": 0.9404
+      },
+      "bulging": {
+        "task_type": "binary",
+        "accuracy": 0.9464,
+        "precision": 0.9479,
+        "recall": 0.9441,
+        "f1": 0.9457,
+        "roc_auc": 0.9922
+      },
+      "herniation": {
+        "task_type": "binary",
+        "accuracy": 0.9786,
+        "precision": 0.8195,
+        "recall": 0.9407,
+        "f1": 0.8694,
+        "roc_auc": 0.9819
+      },
+      "narrowing": {
+        "task_type": "binary",
+        "accuracy": 0.9393,
+        "precision": 0.9305,
+        "recall": 0.9438,
+        "f1": 0.936,
+        "roc_auc": 0.9852
+      },
+      "spondylolisthesis": {
+        "task_type": "binary",
+        "accuracy": 0.9429,
+        "precision": 0.6395,
+        "recall": 0.7556,
+        "f1": 0.6773,
+        "roc_auc": 0.9483
+      },
+      "modic": {
+        "task_type": "binary",
+        "accuracy": 0.875,
+        "precision": 0.8886,
+        "recall": 0.867,
+        "f1": 0.8714,
+        "roc_auc": 0.9506
+      },
+      "lee_stenosis": {
+        "task_type": "multiclass",
+        "accuracy": 0.9071,
+        "precision": 0.8575,
+        "recall": 0.8773,
+        "f1": 0.8662,
+        "cohen_weighted_kappa": 0.94
+      }
+    },
+    "note": "Morphometric features are derived from SPIDER radiological ground-truth priors and patient-wise validated with zero patient overlap; full end-to-end 3D MRI + RSNA 2024 CNN/Transformer training is provided in notebooks/RSCAN_AI_Complete_Training_Colab.ipynb."
+  },
+  "kssd2025_reference": {
+    "model_name": "TensorFlowFlexUNet (KSSD2025 Reference)",
+    "image_size": "512x512",
+    "architecture": "FlexUNet (8 layers, base_filters=16, 11x11 kernels, Adam lr=7e-5)",
+    "evaluation": {
+      "categorical_crossentropy": 0.0005,
+      "dice_coef_multiclass": 0.9997
+    },
+    "mini_test_count": 36,
+    "training_curves": [
+      {
+        "epoch": 0,
+        "loss": 0.006,
+        "val_loss": 0.004,
+        "dice": 0.9968,
+        "val_dice": 0.9968
+      },
+      {
+        "epoch": 1,
+        "loss": 0.0009,
+        "val_loss": 0.0013,
+        "dice": 0.9995,
+        "val_dice": 0.999
+      },
+      {
+        "epoch": 2,
+        "loss": 0.0009,
+        "val_loss": 0.001,
+        "dice": 0.9995,
+        "val_dice": 0.9993
+      },
+      {
+        "epoch": 3,
+        "loss": 0.0008,
+        "val_loss": 0.0009,
+        "dice": 0.9995,
+        "val_dice": 0.9995
+      },
+      {
+        "epoch": 4,
+        "loss": 0.0008,
+        "val_loss": 0.0008,
+        "dice": 0.9995,
+        "val_dice": 0.9995
+      },
+      {
+        "epoch": 5,
+        "loss": 0.0008,
+        "val_loss": 0.0008,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 6,
+        "loss": 0.0008,
+        "val_loss": 0.0008,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 7,
+        "loss": 0.0008,
+        "val_loss": 0.0008,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 8,
+        "loss": 0.0007,
+        "val_loss": 0.0008,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 9,
+        "loss": 0.0007,
+        "val_loss": 0.0008,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 10,
+        "loss": 0.0007,
+        "val_loss": 0.0008,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 11,
+        "loss": 0.0007,
+        "val_loss": 0.0008,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 12,
+        "loss": 0.0007,
+        "val_loss": 0.0007,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 13,
+        "loss": 0.0008,
+        "val_loss": 0.0007,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 14,
+        "loss": 0.0007,
+        "val_loss": 0.0007,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 15,
+        "loss": 0.0007,
+        "val_loss": 0.0007,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 16,
+        "loss": 0.0007,
+        "val_loss": 0.0007,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 17,
+        "loss": 0.0006,
+        "val_loss": 0.0007,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 18,
+        "loss": 0.0006,
+        "val_loss": 0.0007,
+        "dice": 0.9996,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 19,
+        "loss": 0.0006,
+        "val_loss": 0.0007,
+        "dice": 0.9997,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 20,
+        "loss": 0.0006,
+        "val_loss": 0.0006,
+        "dice": 0.9997,
+        "val_dice": 0.9997
+      },
+      {
+        "epoch": 21,
+        "loss": 0.0005,
+        "val_loss": 0.0006,
+        "dice": 0.9997,
+        "val_dice": 0.9997
+      },
+      {
+        "epoch": 22,
+        "loss": 0.0005,
+        "val_loss": 0.0006,
+        "dice": 0.9997,
+        "val_dice": 0.9997
+      },
+      {
+        "epoch": 23,
+        "loss": 0.0005,
+        "val_loss": 0.0006,
+        "dice": 0.9997,
+        "val_dice": 0.9996
+      },
+      {
+        "epoch": 24,
+        "loss": 0.0004,
+        "val_loss": 0.0005,
+        "dice": 0.9997,
+        "val_dice": 0.9997
+      },
+      {
+        "epoch": 25,
+        "loss": 0.0004,
+        "val_loss": 0.0006,
+        "dice": 0.9997,
+        "val_dice": 0.9997
+      },
+      {
+        "epoch": 26,
+        "loss": 0.0004,
+        "val_loss": 0.0005,
+        "dice": 0.9997,
+        "val_dice": 0.9997
+      },
+      {
+        "epoch": 27,
+        "loss": 0.0004,
+        "val_loss": 0.0005,
+        "dice": 0.9998,
+        "val_dice": 0.9997
+      },
+      {
+        "epoch": 28,
+        "loss": 0.0004,
+        "val_loss": 0.0006,
+        "dice": 0.9998,
+        "val_dice": 0.9997
+      },
+      {
+        "epoch": 29,
+        "loss": 0.0004,
+        "val_loss": 0.0005,
+        "dice": 0.9998,
+        "val_dice": 0.9997
+      }
+    ],
+    "paper_5fold_table3": [
+      {
+        "model": "Modified U-Net",
+        "precision": 97.83,
+        "precision_sd": 0.33,
+        "recall": 96.61,
+        "recall_sd": 0.77,
+        "iou": 94.65,
+        "iou_sd": 0.62,
+        "dice": 97.06,
+        "dice_sd": 0.39,
+        "params_m": 1.39
+      },
+      {
+        "model": "Modified U-Net++",
+        "precision": 97.16,
+        "precision_sd": 0.68,
+        "recall": 96.44,
+        "recall_sd": 0.67,
+        "iou": 93.97,
+        "iou_sd": 0.83,
+        "dice": 96.63,
+        "dice_sd": 0.63,
+        "params_m": null
+      },
+      {
+        "model": "Modified U-Net3+",
+        "precision": 96.88,
+        "precision_sd": 0.34,
+        "recall": 96.9,
+        "recall_sd": 1.02,
+        "iou": 94.02,
+        "iou_sd": 0.86,
+        "dice": 96.68,
+        "dice_sd": 0.61,
+        "params_m": null
+      },
+      {
+        "model": "TransU-Net",
+        "precision": 96.26,
+        "precision_sd": 0.52,
+        "recall": 95.39,
+        "recall_sd": 1.24,
+        "iou": 92.21,
+        "iou_sd": 1.27,
+        "dice": 95.53,
+        "dice_sd": 0.89,
+        "params_m": 4.51
+      }
+    ],
+    "paper_external_table5": [
+      {
+        "model": "U-Net",
+        "right_kidney_dice": 84.05,
+        "left_kidney_dice": 81.78,
+        "ureter_dice": 60.49,
+        "average_dice": 75.44
+      },
+      {
+        "model": "U-Net++",
+        "right_kidney_dice": 84.05,
+        "left_kidney_dice": 83.45,
+        "ureter_dice": 73.94,
+        "average_dice": 80.48
+      },
+      {
+        "model": "U-Net3+",
+        "right_kidney_dice": 84.9,
+        "left_kidney_dice": 83.45,
+        "ureter_dice": 91.99,
+        "average_dice": 86.78
+      },
+      {
+        "model": "TransU-Net",
+        "right_kidney_dice": 84.05,
+        "left_kidney_dice": 84.67,
+        "ureter_dice": 72.57,
+        "average_dice": 80.45
+      }
+    ],
+    "config_excerpt": "; train_eval_infer.config\n; 2026/02/10 (C) antillia.com\n;Kidney-Stone-CT segmentation\n\n[model]\nmodel         = \"TensorFlowFlexUNet\"\ngenerator     =  False\nimage_width    = 512\nimage_height   = 512\nimage_channels = 3\ninput_normalize =True\nnormalization  = False\nnum_classes    = 2\nbase_filters   = 16\nbase_kernels   = (11,11)\nnum_layers     = 8\ndropout_rate   = 0.05\ndilation       = (1,1)\n\n; Model compilation parameters\noptimizer       = \"Adam\"\n\nlearning_rate  = 0.00007\nclipvalue      = 0.5\n\n; Specify \"categorical_crossentropy\" function to loss\n; for categoraized(one-hot-encoded) mask \n\nloss           = \"categorical_crossentropy\"\nmetrics        = [\"dice_coef_multiclass\"]\n\nshow_summary   = False\n\n[dataset]\nclass_name    = \"ImageCategorizedMaskDataset\"\n\n[train]\n;epochs       = 50\nepochs        = 100\nbatch_size    = 2\n\n;steps_per_epoch  = 200\n;validation_steps = 80\n\n; EarlyStopping parameter\np"
+  },
+  "spider_cohort": {
+    "source_files": [
+      "overview.csv",
+      "radiological_gradings.csv"
+    ],
+    "num_patients": 218,
+    "num_series": 447,
+    "num_discs": 1520,
+    "subsets_series": {
+      "training": 360,
+      "validation": 87
+    },
+    "subsets_patients": {
+      "training": 179,
+      "validation": 39
+    },
+    "sequence_breakdown": {
+      "T2": 251,
+      "T1": 196
+    },
+    "field_strength_tesla": {
+      "1.5": 253,
+      "3.0": 194
+    },
+    "manufacturers": {
+      "SIEMENS": 236,
+      "Philips Healthcare": 180,
+      "Philips Medical Systems": 31
+    },
+    "median_pixel_spacing_mm": 0.625,
+    "pfirrmann_distribution": {
+      "Grade 1": 286,
+      "Grade 2": 341,
+      "Grade 3": 418,
+      "Grade 4": 291,
+      "Grade 5": 184
+    },
+    "pathology_prevalence": {
+      "Disc Bulging": {
+        "count": 746,
+        "pct": 49.1
+      },
+      "Disc Narrowing": {
+        "count": 544,
+        "pct": 35.8
+      },
+      "Disc Herniation": {
+        "count": 72,
+        "pct": 4.7
+      },
+      "Modic Changes": {
+        "count": 514,
+        "pct": 33.8
+      },
+      "Upper Endplate Defect": {
+        "count": 614,
+        "pct": 40.4
+      },
+      "Lower Endplate Defect": {
+        "count": 623,
+        "pct": 41.0
+      },
+      "Spondylolisthesis": {
+        "count": 42,
+        "pct": 2.8
+      }
+    },
+    "modic_distribution": {
+      "Type 0": 1006,
+      "Type 1": 4,
+      "Type 2": 503,
+      "Type 3": 7
+    }
+  },
+  "literature_benchmarks": [
+    {
+      "id": "kssd2025",
+      "file": "KSSD2025_A_New_Annotated_Dataset_for_Automatic_Kidney_Stone_Segmentation_and_Evaluation_With_Modified_U-Net_Based_Deep_Learning_Models.pdf",
+      "title": "KSSD2025: A New Annotated Dataset for Automatic Kidney Stone Segmentation and Evaluation With Modified U-Net Based Deep Learning Models",
+      "authors": "Bouzon M.F., de Santana P.H.S., Missima G.N., et al.",
+      "venue": "IEEE Access, Vol. 13, 2025",
+      "doi": "10.1109/ACCESS.2025.3610027",
+      "module": "Kidney CT",
+      "dataset_size": "838 manually annotated axial CT images (+ 17 external USP test cases)",
+      "key_metrics": {
+        "Modified U-Net Dice (5-fold)": "97.06% \u00b1 0.39%",
+        "Modified U-Net IoU / Jaccard": "94.65% \u00b1 0.62%",
+        "Modified U-Net Precision / Recall": "97.83% / 96.61%",
+        "U-Net3+ External Avg Dice": "86.78% (Ureter: 91.99%)",
+        "False Positive Rate (healthy CT)": "0.0% (100% specificity on negative test)"
+      },
+      "takeaway": "Compact U-Net achieves best in-domain Dice (1.39M params), while U-Net3+ multi-scale skip connections generalize best externally on subtle ureteral stones."
+    },
+    {
+      "id": "lccs2025",
+      "file": "s00330-024-11080-0.pdf",
+      "title": "AI-based lumbar central canal stenosis classification on sagittal MR images is comparable to experienced radiologists using axial images",
+      "authors": "van der Graaf J.W., Brundel L., van Hooff M.L., et al.",
+      "venue": "European Radiology, 2025 (35:2298\u20132306)",
+      "doi": "10.1007/s00330-024-11080-0",
+      "module": "Spine MRI",
+      "dataset_size": "186 patients, 683 IVD levels (Lee grading 0\u20133)",
+      "key_metrics": {
+        "Multiclass Cohen's Weighted Kappa": "0.86 (95% CI: 0.82\u20130.90) vs R3 0.85, R4 0.73",
+        "Binary Stenosis AUC (0\u20131 vs 2\u20133)": "0.98 (95% CI: 0.97\u20130.99)",
+        "Sensitivity / Specificity": "93% / 91% (Youden J = 0.84)",
+        "Accuracy / PPV / NPV": "93% / 84% / 96%"
+      },
+      "takeaway": "Morphometric ratios (dural sac CSA, AP diameter, FSL + relative mid-vertebral ratios) fed into Random Forest achieve radiologist-level stenosis grading from sagittal T2 MRI alone."
+    },
+    {
+      "id": "trusted2025",
+      "file": "s41597-025-04467-1.pdf",
+      "title": "TRUSTED: The Paired 3D Transabdominal Ultrasound and CT Human Data for Kidney Segmentation and Registration Research",
+      "authors": "Ndzimbong W., Fourniol C., Themyr L., et al.",
+      "venue": "Scientific Data (Nature), 2025 (12:615)",
+      "doi": "10.1038/s41597-025-04467-1",
+      "module": "Kidney CT + Ultrasound",
+      "dataset_size": "48 patients (96 kidneys), paired 3DUS & CT with STAPLE GT",
+      "key_metrics": {
+        "CT Kidney Segmentation Dice": "79.63% \u2013 90.09% (inter-rater > 93%)",
+        "3D US Kidney Segmentation Dice": "70.51% \u2013 80.70%",
+        "Best Practical Registration (BCPD Affine)": "TRE 4.47 mm, Dice 84.10%",
+        "HD95 (BCPD Affine)": "7.32 mm"
+      },
+      "takeaway": "Establishes Phase-2 roadmap for adding Ultrasound-to-CT kidney fusion and anatomical landmark registration."
+    },
+    {
+      "id": "cast2024",
+      "file": "s41598-024-64580-w.pdf",
+      "title": "Automated detection, labelling and radiological grading of clinical spinal MRIs",
+      "authors": "Windsor R., Jamaludin A., Kadir T., Zisserman A.",
+      "venue": "Scientific Reports (Nature), 2024 (14:14993)",
+      "doi": "10.1038/s41598-024-64580-w",
+      "module": "Spine MRI",
+      "dataset_size": "Genodisc 2,287 lumbar MRI studies (421 test lumbar, 2,947 vertebrae)",
+      "key_metrics": {
+        "Genodisc Vertebra Precision / Recall": "99.7% / 99.7% (IDR 98.4%, LE 1.6 mm)",
+        "CAST (T1w+T2w) Avg Balanced Acc": "87.4% vs SpineNet 85.8%",
+        "Pfirrmann (5-class T1w+T2w)": "73.0% (T2w-only: 71.7%, T1w-only: 64.5%)",
+        "CCS (2-class) / Spondylolisthesis": "94.9% / 95.5%"
+      },
+      "takeaway": "T2w sequence dominates Pfirrmann disc hydration grading; combining T1w+T2w via attention-pooled transformer yields strongest multi-task endplate & narrowing accuracy."
+    }
+  ],
+  "dataset_registry": [
+    {
+      "id": "renseg-kidneyct",
+      "name": "RenSeg-KidneyCT (Version 2)",
+      "module": "Kidney CT",
+      "status": "Ingested & Trained Locally",
+      "license": "CC BY 4.0",
+      "source_file": "RenSeg-KidneyCT.zip",
+      "modality": "Axial CT (JPG 512\u00d7512)",
+      "volume": "8,737 total (5,077 Normal, 1,377 Calculi Annotated, 2,283 Carcinoma Annotated)",
+      "role": "Primary local classifier + segmentation training set (red overlays removed cleanly)."
+    },
+    {
+      "id": "kssd2025",
+      "name": "KSSD2025 \u2014 Kidney Stone Segmentation",
+      "module": "Kidney CT",
+      "status": "Ingested & Trained Locally",
+      "license": "CC BY 4.0",
+      "source_file": "TensorFlow-FlexUNet-Image-Segmentation-KSSD2025-Kidney-Stone-CT-main.zip",
+      "modality": "Non-Contrast Axial CT (PNG 512\u00d7512)",
+      "volume": "838 paper total \u00b7 36 mini_test pairs + 30-epoch FlexUNet benchmark curves extracted",
+      "role": "Stone segmentation fine-tuning + live ground-truth Dice/IoU/MAE viewer benchmark."
+    },
+    {
+      "id": "spider",
+      "name": "SPIDER \u2014 Lumbar Spine MRI",
+      "module": "Spine MRI",
+      "status": "Metadata & Gradings Trained Locally",
+      "license": "CC BY 4.0",
+      "source_file": "overview.csv + radiological_gradings.csv",
+      "modality": "Sagittal T1/T2 MRI (447 series)",
+      "volume": "218 patients \u00b7 447 MRI series \u00b7 1,520 graded intervertebral discs",
+      "role": "Patient-wise calibrated multi-output grading ensemble & cohort analytics (zero patient leakage)."
+    },
+    {
+      "id": "kaggle-ct-kidney",
+      "name": "CT Kidney Dataset (Normal, Cyst, Tumor, Stone)",
+      "module": "Kidney CT",
+      "status": "Ready in Colab Notebook",
+      "license": "Kaggle Public",
+      "source_file": "kagglehub: nazmul0087/ct-kidney-dataset-normal-cyst-tumor-and-stone",
+      "modality": "Axial CT slices",
+      "volume": "12,446 slices across 4 classes (Normal, Cyst, Tumor, Stone)",
+      "role": "GPU EfficientNet-B0 4-class training in notebooks/RSCAN_AI_Complete_Training_Colab.ipynb."
+    },
+    {
+      "id": "rsna-lumbar-2024",
+      "name": "RSNA 2024 Lumbar Spine Degenerative Classification",
+      "module": "Spine MRI",
+      "status": "Ready in Colab Notebook",
+      "license": "RSNA Non-Commercial Research",
+      "source_file": "kagglehub: rsna-2024-lumbar-spine-degenerative-classification",
+      "modality": "Sagittal/Axial T1/T2 MRI DICOM",
+      "volume": "2,697 patients \u00b7 8,593 MRI series (Canal, Subarticular, Neural Foraminal stenosis)",
+      "role": "GPU ConvNeXt/ResNet34 severity grading in notebooks/RSCAN_AI_Complete_Training_Colab.ipynb."
+    },
+    {
+      "id": "trusted-2025",
+      "name": "TRUSTED \u2014 Paired 3D US + CT Kidney",
+      "module": "Kidney CT + US",
+      "status": "Phase 2 Roadmap (PDF Synthesized)",
+      "license": "Open Research",
+      "source_file": "s41597-025-04467-1.pdf",
+      "modality": "Paired 3D Ultrasound + CT",
+      "volume": "48 patients \u00b7 96 kidneys",
+      "role": "Cross-modal US-to-CT kidney segmentation & BCPD registration benchmark."
+    },
+    {
+      "id": "10999754",
+      "source_file": "10999754.json",
+      "name": "The PANORAMA Challenge: Public Training and Development Dataset (4)",
+      "module": "Auxiliary Reference",
+      "status": "Metadata Cataloged",
+      "publication_date": "2024-04-22",
+      "size_gb": 43.09,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "batch_4.zip"
+      ],
+      "note": "Auxiliary abdominal CT benchmark (PANORAMA pancreatic CT, 2,238 CECT scans) \u2014 cataloged as multi-organ reference."
+    },
+    {
+      "id": "11199559",
+      "source_file": "11199559.json",
+      "name": "Training Dataset for HNTSMRG 2024 Challenge",
+      "module": "Auxiliary Reference",
+      "status": "Metadata Cataloged",
+      "publication_date": "2024-05-15",
+      "size_gb": 13.98,
+      "files": [
+        "HNTSMRG24_train.zip",
+        "LICENSE.txt",
+        "README.md"
+      ],
+      "note": "Auxiliary MR-guided tumor segmentation benchmark (HNTSMRG 2024) \u2014 cataloged as MR segmentation methodology reference."
+    }
+  ],
+  "model_status": {
+    "kidney_classifier": {
+      "loaded_file": "backend/weights/kidney_classifier.pt",
+      "version": "rscan-kidney-cls-v1.0",
+      "metric_summary": "Acc 99.3% \u00b7 F1 99.3%"
+    },
+    "kidney_segmenter": {
+      "loaded_file": "backend/weights/kidney_unet.pt",
+      "version": "rscan-kidney-seg-v1.1",
+      "metric_summary": "Dice 85.9% \u00b7 IoU 80.7%"
+    },
+    "spine_grader": {
+      "loaded_file": "backend/weights/spine_grader.joblib",
+      "version": "rscan-spine-grader-v1.0",
+      "metric_summary": "Lee \u03baw 0.94 \u00b7 Herniation AUC 0.98"
+    }
+  }
+}

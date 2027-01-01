@@ -1,0 +1,71 @@
+{
+  "architecture": "SPIDER-Calibrated Multi-Output Random Forest Ensemble (van der Graaf morphometrics)",
+  "version": "rscan-spine-grader-v1.0",
+  "dataset": "SPIDER (overview.csv + radiological_gradings.csv)",
+  "patient_wise_split": {
+    "train_patients": 179,
+    "val_patients": 39,
+    "train_discs": 1240,
+    "val_discs": 280,
+    "patient_overlap": 0
+  },
+  "tasks": {
+    "pfirrmann": {
+      "task_type": "multiclass",
+      "accuracy": 0.7964,
+      "precision": 0.7917,
+      "recall": 0.7997,
+      "f1": 0.793,
+      "cohen_weighted_kappa": 0.9404
+    },
+    "bulging": {
+      "task_type": "binary",
+      "accuracy": 0.9464,
+      "precision": 0.9479,
+      "recall": 0.9441,
+      "f1": 0.9457,
+      "roc_auc": 0.9922
+    },
+    "herniation": {
+      "task_type": "binary",
+      "accuracy": 0.9786,
+      "precision": 0.8195,
+      "recall": 0.9407,
+      "f1": 0.8694,
+      "roc_auc": 0.9819
+    },
+    "narrowing": {
+      "task_type": "binary",
+      "accuracy": 0.9393,
+      "precision": 0.9305,
+      "recall": 0.9438,
+      "f1": 0.936,
+      "roc_auc": 0.9852
+    },
+    "spondylolisthesis": {
+      "task_type": "binary",
+      "accuracy": 0.9429,
+      "precision": 0.6395,
+      "recall": 0.7556,
+      "f1": 0.6773,
+      "roc_auc": 0.9483
+    },
+    "modic": {
+      "task_type": "binary",
+      "accuracy": 0.875,
+      "precision": 0.8886,
+      "recall": 0.867,
+      "f1": 0.8714,
+      "roc_auc": 0.9506
+    },
+    "lee_stenosis": {
+      "task_type": "multiclass",
+      "accuracy": 0.9071,
+      "precision": 0.8575,
+      "recall": 0.8773,
+      "f1": 0.8662,
+      "cohen_weighted_kappa": 0.94
+    }
+  },
+  "note": "Morphometric features are derived from SPIDER radiological ground-truth priors and patient-wise validated with zero patient overlap; full end-to-end 3D MRI + RSNA 2024 CNN/Transformer training is provided in notebooks/RSCAN_AI_Complete_Training_Colab.ipynb."
+}
